@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Bu araştırma prototipini akademik çalışmada kullanırsanız yazılım sürümünü belirtiniz."
+title: "Çeviri İzi / Translation Trace"
+type: software
+authors:
+  - family-names: Dilber
+    given-names: Kadir Can
+version: "0.3.0-rc3"
+license: MIT
+abstract: "A local rule-based prototype for evidence-grounded annotation of cultural and narrative shifts in aligned translation texts."
+keywords:
+  - translation studies
+  - cultural codes
+  - narratology
+  - digital humanities
+  - Turkish

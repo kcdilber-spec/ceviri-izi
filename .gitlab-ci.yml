@@ -1,0 +1,23 @@
+# No deployment, API keys, external dependencies, or private research data.
+stages: [test]
+unit-tests:
+  stage: test
+  image: python:${PYTHON_VERSION}-slim
+  parallel:
+    matrix:
+      - PYTHON_VERSION: ["3.11", "3.12", "3.13"]
+  script:
+    - |
+      status=0
+      python -B scripts/run_tests.py --suite main --junit reports/main.xml || status=1
+      python -B scripts/run_tests.py --suite legacy --junit reports/legacy.xml || status=1
+      python -B scripts/run_tests.py --suite context --junit reports/context.xml || status=1
+      exit "$status"
+  artifacts:
+    when: always
+    reports:
+      junit: reports/*.xml
+    paths:
+      - reports/
+    expire_in: 7 days
+  timeout: 10m

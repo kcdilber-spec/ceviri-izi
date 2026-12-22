@@ -1,0 +1,41 @@
+# Çeviri İzi | Translation Trace
+**Evidence-grounded annotation of cultural and narrative shifts in translation**
+
+Çeviri İzi, Prof. Dr. Kadir Can Dilber'in KCD Research Lab bünyesindeki yerel araştırma prototipidir. Edebî kaynak metin ile çevirisini yan yana getirir; kültürel kodlar, hitap, ritüel, kiplik ve anlatıdaki yargı sahibine ilişkin inceleme adaylarını kanıt aralıklarıyla gösterir. Araştırmacının yorumunu ve sürümlü karar geçmişini saklar.
+
+Translation Trace is a local, rule-based research prototype for examining cultural and narratological shifts in aligned source and target texts. It records evidence spans and human annotations rather than producing translations or a translation-quality score. Automated candidate generation is limited to Turkish↔English; other language pairs support manually authored cards.
+
+## Durum / Status
+**0.3.0-rc3 — araştırma prototipi; yayın hazırlık adayı.** Yerel teknik kabulde Python 3.11, 3.12 ve 3.13 (Linux) üzerinde 114/114 yazılım testi ve bilinen 10 çiftlik pilotta 8/8 eski atıf uyarısının korunması doğrulandı. Bu sonuçlar çeviri doğruluğu veya bağımsız bilimsel geçerlik ölçümü değildir. GitLab için oluşturulan bu ayrı pakette tarihî pasajlar yerine tamamen kurmaca kaynak-kapısı test girdileri kullanılır. GitLab CI çalıştırması, Mac/Safari görsel kabulü ve yeni uzman kör testi henüz doğrulanmadı.
+
+- Kanıt ile yorum ayrı tutulur.
+- Üç bağlam kipi: odak, önceki, geriye dönük bütün metin.
+- İnceleme kararları metin/kural revizyonuna bağlanır; eski onaylar sessizce aktarılmaz.
+- Python standart kütüphanesi dışında bağımlılık, model veya API gerektirmez.
+- Yerel inceleme sunucusu; ağ servisi olarak yayınlanmamalıdır.
+
+## Kullanım / Quick start
+Python 3.11+ tavsiye edilir. Depo klasöründe:
+```bash
+python3 -B izi.py analyze examples/sentetik_tr_en.json --md rapor.md --html rapor.html --json rapor.json
+python3 -B izi.py serve examples/sentetik_tr_en.json kararlar.jsonl
+```
+Açın: http://127.0.0.1:8765/ · Durdurmak için Ctrl+C. Örnek tamamen kurmacadır; akademik veri değildir. Karar kaydını özel tutun.
+
+```bash
+python3 -B izi.py --help
+python3 -B scripts/run_tests.py --suite main --junit reports/main.xml
+python3 -B scripts/run_tests.py --suite legacy --junit reports/legacy.xml
+python3 -B scripts/run_tests.py --suite context --junit reports/context.xml
+```
+
+## Bilimsel yöntem / Method
+[Bilimsel çerçeve](SCIENTIFIC_FRAMEWORK.md) · [Kod kitabı](CODEBOOK.md) · [Mimari](ARCHITECTURE.md) · [Değerlendirme planı](evaluation/PLAN.md) · [Veri politikası](DATA_POLICY.md)
+
+The software does not establish a translator's intention, cultural correctness, audience response or scholarly validity. Candidate flags require a researcher’s assessment. No public corpus or blind benchmark is bundled.
+
+## Atıf / Citation
+Yayın öncesi atıf taslağı için [CITATION.cff](CITATION.cff). DOI veya hakemli yayın iddiası yoktur.
+
+## Lisans / License
+Kod, [MIT lisansı](LICENSE) kapsamında hazırlanmıştır. Depo ilk aşamada gizlidir; kamusal yayın ayrıca onay gerektirir. Üçüncü taraf edebî pasajlar ve özel karar günlükleri bu pakete dahil değildir.
