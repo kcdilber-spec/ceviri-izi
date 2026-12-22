@@ -6,7 +6,7 @@
 Translation Trace is a local, rule-based research prototype for examining cultural and narratological shifts in aligned source and target texts. It records evidence spans and human annotations rather than producing translations or a translation-quality score. Automated candidate generation is limited to Turkish↔English; other language pairs support manually authored cards.
 
 ## Durum / Status
-**0.3.0-rc3 — araştırma prototipi; yayın hazırlık adayı.** Yerel teknik kabulde Python 3.11, 3.12 ve 3.13 (Linux) üzerinde 114/114 yazılım testi ve bilinen 10 çiftlik pilotta 8/8 eski atıf uyarısının korunması doğrulandı. Bu sonuçlar çeviri doğruluğu veya bağımsız bilimsel geçerlik ölçümü değildir. GitLab için oluşturulan bu ayrı pakette tarihî pasajlar yerine tamamen kurmaca kaynak-kapısı test girdileri kullanılır. GitLab CI çalıştırması, Mac/Safari görsel kabulü ve yeni uzman kör testi henüz doğrulanmadı.
+**0.3.0-rc3 — araştırma prototipi; yayın hazırlık adayı.** Yerel teknik kabulde Python 3.11, 3.12 ve 3.13 (Linux) üzerinde 114/114 yazılım testi ve bilinen 10 çiftlik pilotta 8/8 eski atıf uyarısının korunması doğrulandı. Bu sonuçlar çeviri doğruluğu veya bağımsız bilimsel geçerlik ölçümü değildir. GitLab için oluşturulan bu ayrı pakette tarihî pasajlar yerine tamamen kurmaca kaynak-kapısı test girdileri kullanılır. Testler GitLab CI'da da Python 3.11, 3.12 ve 3.13 üzerinde geçmektedir. Mac/Safari görsel kabulü ve yeni uzman kör testi henüz yapılmadı.
 
 - Kanıt ile yorum ayrı tutulur.
 - Üç bağlam kipi: odak, önceki, geriye dönük bütün metin.
@@ -38,4 +38,4 @@ The software does not establish a translator's intention, cultural correctness, 
 Yayın öncesi atıf taslağı için [CITATION.cff](CITATION.cff). DOI veya hakemli yayın iddiası yoktur.
 
 ## Lisans / License
-Kod, [MIT lisansı](LICENSE) kapsamında hazırlanmıştır. Depo ilk aşamada gizlidir; kamusal yayın ayrıca onay gerektirir. Üçüncü taraf edebî pasajlar ve özel karar günlükleri bu pakete dahil değildir.
+Kod, [MIT lisansı](LICENSE) kapsamında hazırlanmıştır. Üçüncü taraf edebî pasajlar ve özel karar günlükleri bu pakete dahil değildir.
