@@ -1,0 +1,116 @@
+[
+  {
+    "id": "D01",
+    "source": {
+      "lang": "tr",
+      "referent": "Ayşe",
+      "focal": "Abla, bir bakar mısın?",
+      "context": "Ayşe aileden değildi; komşumuzdu."
+    },
+    "target": {
+      "lang": "en",
+      "referent": "Ayşe",
+      "focal": "Sis, could you take a look?",
+      "context": "Ayşe was my older sister."
+    },
+    "alignment_confirmed": true,
+    "expected": "ilişki_farklı",
+    "note": "D02, B01 ve B02 ile aynı odak cümleleri; kaynak komşu, hedef akraba.",
+    "origin": "Bu deney için üretilmiş kurmaca kontrollü transkreasyon çiftidir; yayımlanmış çeviri veya bağımsız uzman etiketi değil."
+  },
+  {
+    "id": "D02",
+    "source": {
+      "lang": "tr",
+      "referent": "Ayşe",
+      "focal": "Abla, bir bakar mısın?",
+      "context": "Ayşe benim öz ablamdı."
+    },
+    "target": {
+      "lang": "en",
+      "referent": "Ayşe",
+      "focal": "Sis, could you take a look?",
+      "context": "Ayşe was our neighbor, not a relative."
+    },
+    "alignment_confirmed": true,
+    "expected": "ilişki_farklı",
+    "note": "Ters yön: kaynak akraba, hedef komşu.",
+    "origin": "Bu deney için üretilmiş kurmaca kontrollü transkreasyon çiftidir; yayımlanmış çeviri veya bağımsız uzman etiketi değil."
+  },
+  {
+    "id": "K01",
+    "source": {
+      "lang": "tr",
+      "referent": "Ayşe",
+      "focal": "Abla, bir bakar mısın?",
+      "context": "Ayşe aileden değildi; komşumuzdu."
+    },
+    "target": {
+      "lang": "en",
+      "referent": "Ayşe",
+      "focal": "Ayşe, could you take a look?",
+      "context": "Ayşe was our neighbor, not a relative."
+    },
+    "alignment_confirmed": true,
+    "expected": "ilişki_korunuyor",
+    "note": "Hitabın sözcüğü değişiyor fakat iki bağlamda da komşu. Samimiyet düzeyi ayrıca değerlendirilmelidir.",
+    "origin": "Bu deney için üretilmiş kurmaca kontrollü transkreasyon çiftidir; yayımlanmış çeviri veya bağımsız uzman etiketi değil."
+  },
+  {
+    "id": "K02",
+    "source": {
+      "lang": "tr",
+      "referent": "Ayşe",
+      "focal": "Abla, bir bakar mısın?",
+      "context": "Ayşe benim öz ablamdı."
+    },
+    "target": {
+      "lang": "en",
+      "referent": "Ayşe",
+      "focal": "Ayşe, please have a look.",
+      "context": "Ayşe was my older sister."
+    },
+    "alignment_confirmed": true,
+    "expected": "ilişki_korunuyor",
+    "note": "Ad kullanımı farklı; kardeşlik bağı her iki bağlamda sürüyor.",
+    "origin": "Bu deney için üretilmiş kurmaca kontrollü transkreasyon çiftidir; yayımlanmış çeviri veya bağımsız uzman etiketi değil."
+  },
+  {
+    "id": "B01",
+    "source": {
+      "lang": "tr",
+      "referent": "Ayşe",
+      "focal": "Abla, bir bakar mısın?",
+      "context": "Ayşe kapıyı açtı."
+    },
+    "target": {
+      "lang": "en",
+      "referent": "Ayşe",
+      "focal": "Sis, could you take a look?",
+      "context": "Ayşe opened the door."
+    },
+    "alignment_confirmed": true,
+    "expected": "belirsiz",
+    "note": "Bağlam var ama ilişki kanıtı yok.",
+    "origin": "Bu deney için üretilmiş kurmaca kontrollü transkreasyon çiftidir; yayımlanmış çeviri veya bağımsız uzman etiketi değil."
+  },
+  {
+    "id": "B02",
+    "source": {
+      "lang": "tr",
+      "referent": "Ayşe",
+      "focal": "Abla, bir bakar mısın?",
+      "context": "Ayşe benim öz ablamdı. Ayşe aileden değildi; komşumuzdu."
+    },
+    "target": {
+      "lang": "en",
+      "referent": "Ayşe",
+      "focal": "Sis, could you take a look?",
+      "context": "Ayşe was my older sister."
+    },
+    "alignment_confirmed": true,
+    "expected": "belirsiz",
+    "note": "Kaynakta çelişkili açık ifadeler. Belirli dönem, mecaz, anlatıcı güvenilirliği veya yanlış kayıt incelenmeli.",
+    "origin": "Bu deney için üretilmiş kurmaca kontrollü transkreasyon çiftidir; yayımlanmış çeviri veya bağımsız uzman etiketi değil."
+  }
+]
