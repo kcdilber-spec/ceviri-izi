@@ -1,0 +1,144 @@
+{
+  "case_id": "SYNTHETIC-SOURCE-GATE",
+  "title": "SENTETİK KANIT TESTİ",
+  "scope": "Her metin özgün kurmacadır. Kaynak türleri sadece test için simüle edilir; gerçek baskı veya alıntı değildir.",
+  "brief": "İşlev kartı ve kaynak kapısı testleri; bilimsel etiket değildir.",
+  "cards": [
+    {
+      "card_id": "4af42f347313acf1421f138c",
+      "id": "Z01",
+      "dimension": "mizah",
+      "proposal": "korundu",
+      "operation": "aktarım",
+      "reason": "SENTETİK test için önceden verilen hüküm; gerçek yorum değildir.",
+      "evidence_gate": "birincil_nüsha_bekleniyor",
+      "analyst_decision": null,
+      "anchors": [
+        {
+          "doc": "S1",
+          "side": "source",
+          "kind": "birincil_transkripsiyon",
+          "edition": "SENTETİK — simüle baskı",
+          "locator": "SENTETİK konum",
+          "url": "https://example.org/ceviri-izi-fixture/s1",
+          "start": 0,
+          "end": 27,
+          "quote": "Le comte compte ses pièces.",
+          "fragment_sha256": "b9c45ee9b2aa311251ead0754797358129f8115d89a2c231a64a02273595629a"
+        },
+        {
+          "doc": "T1",
+          "side": "target",
+          "kind": "ikincil_alıntı",
+          "edition": "SENTETİK — simüle baskı",
+          "locator": "SENTETİK konum",
+          "url": "https://example.org/ceviri-izi-fixture/t1",
+          "start": 0,
+          "end": 24,
+          "quote": "Sayman paraları sayıyor.",
+          "fragment_sha256": "a31b94ca957c871c8b3c48d0e25e255ce12be30b9a3b91755a0815e04bb270d3"
+        }
+      ],
+      "limit": "Metin parçasının iç bütünlüğü sınandı; sayfa doğruluğu ve yorum henüz uzman hükmü değildir."
+    },
+    {
+      "card_id": "af4341444abcc6c9f0418c12",
+      "id": "Z02",
+      "dimension": "kültürel_gönderge",
+      "proposal": "değişti",
+      "operation": "yerlileştirme",
+      "reason": "SENTETİK test için önceden verilen hüküm; gerçek yorum değildir.",
+      "evidence_gate": "birincil_nüsha_bekleniyor",
+      "analyst_decision": null,
+      "anchors": [
+        {
+          "doc": "S2",
+          "side": "source",
+          "kind": "birincil_transkripsiyon",
+          "edition": "SENTETİK — simüle baskı",
+          "locator": "SENTETİK konum",
+          "url": "https://example.org/ceviri-izi-fixture/s2",
+          "start": 0,
+          "end": 30,
+          "quote": "On fête la moisson au village.",
+          "fragment_sha256": "22cf56082170aa1f9f188886ba50efe98d00f0612a66dcc88462a86aba762c19"
+        },
+        {
+          "doc": "T2",
+          "side": "target",
+          "kind": "ikincil_alıntı",
+          "edition": "SENTETİK — simüle baskı",
+          "locator": "SENTETİK konum",
+          "url": "https://example.org/ceviri-izi-fixture/t2",
+          "start": 0,
+          "end": 31,
+          "quote": "Köyde harman şenliği yapılıyor.",
+          "fragment_sha256": "8b51a63eaabf83203b459e507d2e4442a0a0a7027a49fb8e1e7c9bd8d5b70ef9"
+        }
+      ],
+      "limit": "Metin parçasının iç bütünlüğü sınandı; sayfa doğruluğu ve yorum henüz uzman hükmü değildir."
+    },
+    {
+      "card_id": "5136f4679cffc683585e70c1",
+      "id": "Z03",
+      "dimension": "söylem_işlevi",
+      "proposal": "kısmen_korundu",
+      "operation": "ikame",
+      "reason": "SENTETİK test için önceden verilen hüküm; gerçek yorum değildir.",
+      "evidence_gate": "birincil_nüsha_bekleniyor",
+      "analyst_decision": null,
+      "anchors": [
+        {
+          "doc": "S3",
+          "side": "source",
+          "kind": "birincil_transkripsiyon",
+          "edition": "SENTETİK — simüle baskı",
+          "locator": "SENTETİK konum",
+          "url": "https://example.org/ceviri-izi-fixture/s3",
+          "start": 0,
+          "end": 40,
+          "quote": "Les voyageurs passent par la porte nord.",
+          "fragment_sha256": "0c3a8a4d426cb9c1f608a1ddcca57f24aade7e1a4ffbd6ea56293a89ed1cd358"
+        },
+        {
+          "doc": "S4",
+          "side": "source",
+          "kind": "birincil_transkripsiyon",
+          "edition": "SENTETİK — simüle baskı",
+          "locator": "SENTETİK konum",
+          "url": "https://example.org/ceviri-izi-fixture/s4",
+          "start": 0,
+          "end": 40,
+          "quote": "Les voisins passent par la petite porte.",
+          "fragment_sha256": "619e04e7779089c33dca80036683a07c2752874911886974e4a9bf31b926b71e"
+        },
+        {
+          "doc": "T3",
+          "side": "target",
+          "kind": "ikincil_alıntı",
+          "edition": "SENTETİK — simüle baskı",
+          "locator": "SENTETİK konum",
+          "url": "https://example.org/ceviri-izi-fixture/t3",
+          "start": 0,
+          "end": 31,
+          "quote": "Yolcular büyük kapıdan geçiyor.",
+          "fragment_sha256": "88643f1e746cbe9c1dfdac7776d96b330d52e05ec5a2b3689cfb91db11764d24"
+        },
+        {
+          "doc": "T4",
+          "side": "target",
+          "kind": "ikincil_alıntı",
+          "edition": "SENTETİK — simüle baskı",
+          "locator": "SENTETİK konum",
+          "url": "https://example.org/ceviri-izi-fixture/t4",
+          "start": 0,
+          "end": 31,
+          "quote": "Komşular küçük kapıdan geçiyor.",
+          "fragment_sha256": "cffa7a68f8a6865d23c7e51a91cac30c9c6fcc02eb5de7761a4339a4f462d2cc"
+        }
+      ],
+      "limit": "Metin parçasının iç bütünlüğü sınandı; sayfa doğruluğu ve yorum henüz uzman hükmü değildir."
+    }
+  ],
+  "note": "Toplam başarı/kalite puanı yok. Gözlenen işlem ile önerilen işlev etkisi ayrıdır."
+}

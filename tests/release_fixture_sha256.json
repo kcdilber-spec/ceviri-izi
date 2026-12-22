@@ -1,0 +1,17 @@
+{
+  "baglam-deneyi/README.md": "274578ed65da64d03edaa82e17f2e16d236be86d47ad1098b7bcb3a77227e337",
+  "baglam-deneyi/baglam.py": "bfdeec7c20154ae29af711ece4f62c65a2b1ad8502f59b99dda3bb3049f40359",
+  "baglam-deneyi/kontrast.json": "1d04314060030b950cc18c3a88bfce845461b69cd72bd2ae916cd461273927e8",
+  "baglam-deneyi/sinir.json": "5eb06b254b4b392a0adba97fcd4cf523e65acdb122cb950e70964b12c7ac4b1a",
+  "baglam-deneyi/test_baglam.py": "f3b3952ce5fed32edf848bde0d56b40cc5ee25a7394ead23b30de86c7df68099",
+  "islev_kartlari.py": "6db99b41a89c003b51bc2146adc3ca90d85b752ac5d10f6f73ab98cd4dee2449",
+  "onceki-0.1/README.md": "d1a8774396d8d76ba5039810fb2efaa69fa63a5cee10e7fc1b6fa5ddf0f9415b",
+  "onceki-0.1/ceviri_izi.py": "1217fd8756281e57781a9fcf62261caa488a8fd644745eec0b779f15955a20c4",
+  "onceki-0.1/ornekler.jsonl": "7cbf9d4f481afab4bcbd56c049eb6102a778bc3fb030e33dcf5ee4ec2fafdc7e",
+  "onceki-0.1/sinir_ornekleri.jsonl": "b6cd638a8827fac66f4c0b67f3d1bc8c829a496e989d1d75bc3b314246764b30",
+  "onceki-0.1/test_ceviri_izi.py": "e42ceeccd3ef22a31aafee9e30e0cc058c2fbaab0360d1d4cb1d00f086100dfa",
+  "test_islev.py": "1e4007571c812f8980bdb81e8ac0867a2f23c8bc2b07ce25f5fd25457f10575f",
+  "tests/fixtures/synthetic_v02.json": "fc6e98a76289087cb9c03026ee00063cd78f1139913a5fc0893a37d4d81c8dba",
+  "tests/fixtures/synthetic_v02_expected.json": "d42e5fb3b3d16433e8738d4906a936cc1a1062c69f0a80a38384df6991700279",
+  "tests/fixtures/synthetic_v03.json": "c60e032fa8c151b87713129f1b88fd753f8ff3822212fcca52fac63d9f86dfc8"
+}
