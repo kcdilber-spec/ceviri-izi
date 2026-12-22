@@ -1,0 +1,218 @@
+{
+  "schema": "cevirizi.project/0.3",
+  "id": "SENTETIK-TR-EN-01",
+  "title": "SENTETİK — kapıdaki komşu",
+  "brief": {
+    "purpose": "Motor davranışını göstermek (başarım verisi değildir)",
+    "audience": "araştırmacı",
+    "genre": "kurmaca düzyazı",
+    "period": "günümüz"
+  },
+  "documents": [
+    {
+      "id": "K-TR",
+      "side": "source",
+      "language": "tr",
+      "kind": "kurmaca",
+      "title": "SENTETİK gösterim",
+      "edition": "SENTETİK",
+      "translator": "özgün kurmaca",
+      "revision": "1",
+      "license": "proje içi kurmaca metin",
+      "locator": "gösterim",
+      "url": "",
+      "segments": [
+        {
+          "id": "s1",
+          "text": "Muharrem ayıydı, kapı çaldı. Komşumuz Ayşe elinde bir kâseyle geldi.",
+          "paragraph": "p1"
+        },
+        {
+          "id": "s2",
+          "text": "Buyurun, başımın üstünde yeriniz var.",
+          "paragraph": "p1"
+        },
+        {
+          "id": "s3",
+          "text": "Abla, aşureyi sen mi pişirdin? Eline sağlık.",
+          "paragraph": "p2"
+        },
+        {
+          "id": "s4",
+          "text": "Kapıyı usulca kapattı.",
+          "paragraph": "p2"
+        },
+        {
+          "id": "s5",
+          "text": "Teyzesiyle amcasının kavgasını hâlâ hatırlıyordu.",
+          "paragraph": "p3"
+        },
+        {
+          "id": "s6",
+          "text": "Yengeç masadaydı.",
+          "paragraph": "p3"
+        },
+        {
+          "id": "s7",
+          "text": "Hiç lokum kalmamıştı.",
+          "paragraph": "p3"
+        }
+      ]
+    },
+    {
+      "id": "K-EN",
+      "side": "target",
+      "language": "en",
+      "kind": "kurmaca",
+      "title": "SENTETİK gösterim",
+      "edition": "SENTETİK",
+      "translator": "özgün kurmaca (proje)",
+      "revision": "1",
+      "license": "proje içi kurmaca metin",
+      "locator": "gösterim",
+      "url": "",
+      "segments": [
+        {
+          "id": "t1",
+          "text": "It was Muharram, and there was a knock at the door.",
+          "paragraph": "p1"
+        },
+        {
+          "id": "t2",
+          "text": "Our neighbour Ayşe came in holding a bowl.",
+          "paragraph": "p1"
+        },
+        {
+          "id": "t3",
+          "text": "Please, make yourself at home.",
+          "paragraph": "p1"
+        },
+        {
+          "id": "t4",
+          "text": "Sis, did you make this dessert? Thank you. She closed the door quietly.",
+          "paragraph": "p2"
+        },
+        {
+          "id": "t6",
+          "text": "The crab was on the table.",
+          "paragraph": "p3"
+        },
+        {
+          "id": "t7",
+          "text": "There was no Turkish delight left.",
+          "paragraph": "p3"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "E1",
+      "label": "Ayşe"
+    }
+  ],
+  "mentions": [
+    {
+      "segment": "s3",
+      "start": 0,
+      "end": 4,
+      "quote": "Abla",
+      "entity": "E1",
+      "role": "muhatap"
+    },
+    {
+      "segment": "t4",
+      "start": 0,
+      "end": 3,
+      "quote": "Sis",
+      "entity": "E1",
+      "role": "muhatap"
+    }
+  ],
+  "relations": [
+    {
+      "id": "R1",
+      "entity": "E1",
+      "role": "akraba_değil",
+      "asserted_by": "SENTETİK senaryo yazarı",
+      "evidence": [
+        {
+          "segment": "s1",
+          "start": 29,
+          "end": 42,
+          "quote": "Komşumuz Ayşe"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "entity": "E1",
+      "role": "akraba_değil",
+      "asserted_by": "SENTETİK senaryo yazarı",
+      "evidence": [
+        {
+          "segment": "t2",
+          "start": 0,
+          "end": 18,
+          "quote": "Our neighbour Ayşe"
+        }
+      ]
+    }
+  ],
+  "alignments": [
+    {
+      "id": "A1",
+      "source": [
+        "s1"
+      ],
+      "target": [
+        "t1",
+        "t2"
+      ]
+    },
+    {
+      "id": "A2",
+      "source": [
+        "s2"
+      ],
+      "target": [
+        "t3"
+      ]
+    },
+    {
+      "id": "A3",
+      "source": [
+        "s3",
+        "s4"
+      ],
+      "target": [
+        "t4"
+      ]
+    },
+    {
+      "id": "A4",
+      "source": [
+        "s5"
+      ],
+      "target": []
+    },
+    {
+      "id": "A5",
+      "source": [
+        "s6"
+      ],
+      "target": [
+        "t6"
+      ]
+    },
+    {
+      "id": "A6",
+      "source": [
+        "s7"
+      ],
+      "target": [
+        "t7"
+      ]
+    }
+  ]
+}
