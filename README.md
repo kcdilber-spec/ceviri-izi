@@ -35,7 +35,7 @@ python3 -B scripts/run_tests.py --suite context --junit reports/context.xml
 The software does not establish a translator's intention, cultural correctness, audience response or scholarly validity. Candidate flags require a researcher’s assessment. No public corpus or blind benchmark is bundled.
 
 ## Atıf / Citation
-Yayın öncesi atıf taslağı için [CITATION.cff](CITATION.cff). DOI veya hakemli yayın iddiası yoktur.
+Sürüm 0.3.0-rc3: [10.5281/zenodo.25524152](https://doi.org/10.5281/zenodo.25524152). Tüm sürümler: [10.5281/zenodo.25524151](https://doi.org/10.5281/zenodo.25524151). Atıf bilgisi için [CITATION.cff](CITATION.cff). Hakemli yayın iddiası yoktur.
 
 ## Lisans / License
 Kod, [MIT lisansı](LICENSE) kapsamında hazırlanmıştır. Üçüncü taraf edebî pasajlar ve özel karar günlükleri bu pakete dahil değildir.
