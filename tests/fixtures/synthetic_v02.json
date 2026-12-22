@@ -1,0 +1,165 @@
+{
+  "id": "SYNTHETIC-SOURCE-GATE",
+  "title": "SENTETİK KANIT TESTİ",
+  "scope": "Her metin özgün kurmacadır. Kaynak türleri sadece test için simüle edilir; gerçek baskı veya alıntı değildir.",
+  "brief": "İşlev kartı ve kaynak kapısı testleri; bilimsel etiket değildir.",
+  "documents": [
+    {
+      "id": "S1",
+      "side": "source",
+      "language": "fr",
+      "edition": "SENTETİK — simüle baskı",
+      "locator": "SENTETİK konum",
+      "url": "https://example.org/ceviri-izi-fixture/s1",
+      "kind": "birincil_transkripsiyon",
+      "text": "Le comte compte ses pièces."
+    },
+    {
+      "id": "S2",
+      "side": "source",
+      "language": "fr",
+      "edition": "SENTETİK — simüle baskı",
+      "locator": "SENTETİK konum",
+      "url": "https://example.org/ceviri-izi-fixture/s2",
+      "kind": "birincil_transkripsiyon",
+      "text": "On fête la moisson au village."
+    },
+    {
+      "id": "S3",
+      "side": "source",
+      "language": "fr",
+      "edition": "SENTETİK — simüle baskı",
+      "locator": "SENTETİK konum",
+      "url": "https://example.org/ceviri-izi-fixture/s3",
+      "kind": "birincil_transkripsiyon",
+      "text": "Les voyageurs passent par la porte nord."
+    },
+    {
+      "id": "S4",
+      "side": "source",
+      "language": "fr",
+      "edition": "SENTETİK — simüle baskı",
+      "locator": "SENTETİK konum",
+      "url": "https://example.org/ceviri-izi-fixture/s4",
+      "kind": "birincil_transkripsiyon",
+      "text": "Les voisins passent par la petite porte."
+    },
+    {
+      "id": "T1",
+      "side": "target",
+      "language": "tr",
+      "edition": "SENTETİK — simüle baskı",
+      "locator": "SENTETİK konum",
+      "url": "https://example.org/ceviri-izi-fixture/t1",
+      "kind": "ikincil_alıntı",
+      "text": "Sayman paraları sayıyor."
+    },
+    {
+      "id": "T2",
+      "side": "target",
+      "language": "tr",
+      "edition": "SENTETİK — simüle baskı",
+      "locator": "SENTETİK konum",
+      "url": "https://example.org/ceviri-izi-fixture/t2",
+      "kind": "ikincil_alıntı",
+      "text": "Köyde harman şenliği yapılıyor."
+    },
+    {
+      "id": "T3",
+      "side": "target",
+      "language": "tr",
+      "edition": "SENTETİK — simüle baskı",
+      "locator": "SENTETİK konum",
+      "url": "https://example.org/ceviri-izi-fixture/t3",
+      "kind": "ikincil_alıntı",
+      "text": "Yolcular büyük kapıdan geçiyor."
+    },
+    {
+      "id": "T4",
+      "side": "target",
+      "language": "tr",
+      "edition": "SENTETİK — simüle baskı",
+      "locator": "SENTETİK konum",
+      "url": "https://example.org/ceviri-izi-fixture/t4",
+      "kind": "ikincil_alıntı",
+      "text": "Komşular küçük kapıdan geçiyor."
+    }
+  ],
+  "cards": [
+    {
+      "id": "Z01",
+      "dimension": "mizah",
+      "proposal": "korundu",
+      "operation": "aktarım",
+      "reason": "SENTETİK test için önceden verilen hüküm; gerçek yorum değildir.",
+      "anchors": [
+        {
+          "doc": "S1",
+          "start": 0,
+          "end": 27,
+          "quote": "Le comte compte ses pièces."
+        },
+        {
+          "doc": "T1",
+          "start": 0,
+          "end": 24,
+          "quote": "Sayman paraları sayıyor."
+        }
+      ]
+    },
+    {
+      "id": "Z02",
+      "dimension": "kültürel_gönderge",
+      "proposal": "değişti",
+      "operation": "yerlileştirme",
+      "reason": "SENTETİK test için önceden verilen hüküm; gerçek yorum değildir.",
+      "anchors": [
+        {
+          "doc": "S2",
+          "start": 0,
+          "end": 30,
+          "quote": "On fête la moisson au village."
+        },
+        {
+          "doc": "T2",
+          "start": 0,
+          "end": 31,
+          "quote": "Köyde harman şenliği yapılıyor."
+        }
+      ]
+    },
+    {
+      "id": "Z03",
+      "dimension": "söylem_işlevi",
+      "proposal": "kısmen_korundu",
+      "operation": "ikame",
+      "reason": "SENTETİK test için önceden verilen hüküm; gerçek yorum değildir.",
+      "anchors": [
+        {
+          "doc": "S3",
+          "start": 0,
+          "end": 40,
+          "quote": "Les voyageurs passent par la porte nord."
+        },
+        {
+          "doc": "S4",
+          "start": 0,
+          "end": 40,
+          "quote": "Les voisins passent par la petite porte."
+        },
+        {
+          "doc": "T3",
+          "start": 0,
+          "end": 31,
+          "quote": "Yolcular büyük kapıdan geçiyor."
+        },
+        {
+          "doc": "T4",
+          "start": 0,
+          "end": 31,
+          "quote": "Komşular küçük kapıdan geçiyor."
+        }
+      ]
+    }
+  ]
+}

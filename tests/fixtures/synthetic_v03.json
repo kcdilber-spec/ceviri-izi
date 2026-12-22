@@ -1,0 +1,243 @@
+{
+  "schema": "cevirizi.project/0.3",
+  "id": "SYNTHETIC-SOURCE-GATE",
+  "title": "SENTETİK KANIT TESTİ",
+  "brief": {
+    "purpose": "Kaynak derecesi ve karar geçmişi teknik testi; bütün alanlar simüle",
+    "audience": "test",
+    "genre": "kurmaca",
+    "period": "SENTETİK"
+  },
+  "documents": [
+    {
+      "id": "D1",
+      "side": "source",
+      "language": "fr",
+      "kind": "birincil_transkripsiyon",
+      "title": "SENTETİK KANIT TESTİ",
+      "edition": "SENTETİK — simüle baskı",
+      "translator": "SENTETİK üretim",
+      "revision": "1",
+      "license": "Proje içi özgün test metni; gerçek yayın yok",
+      "locator": "SENTETİK konum D1",
+      "url": "https://example.org/ceviri-izi-fixture/d1",
+      "segments": [
+        {
+          "id": "S1",
+          "text": "Le comte compte ses pièces."
+        },
+        {
+          "id": "S5",
+          "text": "Les voisins entrent par une porte."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "side": "source",
+      "language": "fr",
+      "kind": "modern_edisyon",
+      "title": "SENTETİK KANIT TESTİ",
+      "edition": "SENTETİK — simüle baskı",
+      "translator": "SENTETİK üretim",
+      "revision": "1",
+      "license": "Proje içi özgün test metni; gerçek yayın yok",
+      "locator": "SENTETİK konum D2",
+      "url": "https://example.org/ceviri-izi-fixture/d2",
+      "segments": [
+        {
+          "id": "S2",
+          "text": "On fête la moisson au village.",
+          "page_digital": "12 (simüle)"
+        },
+        {
+          "id": "S3",
+          "text": "Les voyageurs passent par la porte nord.",
+          "page_digital": "12 (simüle)"
+        },
+        {
+          "id": "S4",
+          "text": "Les voisins passent par la petite porte.",
+          "page_digital": "12 (simüle)"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "side": "target",
+      "language": "tr",
+      "kind": "ikincil_alıntı",
+      "title": "SENTETİK KANIT TESTİ",
+      "edition": "SENTETİK — simüle baskı",
+      "translator": "SENTETİK üretim",
+      "revision": "1",
+      "license": "Proje içi özgün test metni; gerçek yayın yok",
+      "locator": "SENTETİK konum D3",
+      "url": "https://example.org/ceviri-izi-fixture/d3",
+      "segments": [
+        {
+          "id": "T1",
+          "text": "Sayman paraları sayıyor.",
+          "page_printed": "52 (simüle)",
+          "page_digital": "8 (simüle)"
+        },
+        {
+          "id": "T2",
+          "text": "Köyde harman şenliği yapılıyor.",
+          "page_printed": "52 (simüle)",
+          "page_digital": "8 (simüle)"
+        },
+        {
+          "id": "T3",
+          "text": "Yolcular büyük kapıdan geçiyor.",
+          "page_printed": "52 (simüle)",
+          "page_digital": "8 (simüle)"
+        },
+        {
+          "id": "T4",
+          "text": "Komşular küçük kapıdan geçiyor.",
+          "page_printed": "52 (simüle)",
+          "page_digital": "8 (simüle)"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "Z01",
+      "dimension": "mizah",
+      "operation": "aktarım",
+      "operation_note": "SENTETİK test girdisi",
+      "function": "Simüle işlev",
+      "effect": "korundu",
+      "reason": "Teknik test için önceden verilen hüküm; gerçek yorum değildir.",
+      "anchors": [
+        {
+          "segment": "S1",
+          "start": 0,
+          "end": 27,
+          "quote": "Le comte compte ses pièces."
+        },
+        {
+          "segment": "T1",
+          "start": 0,
+          "end": 24,
+          "quote": "Sayman paraları sayıyor."
+        }
+      ],
+      "alternatives": [
+        {
+          "effect": "belirsiz",
+          "reason": "SENTETİK alternatif"
+        }
+      ]
+    },
+    {
+      "id": "Z02",
+      "dimension": "kültürel_gönderge",
+      "operation": "yerlileştirme",
+      "operation_note": "SENTETİK test girdisi",
+      "function": "Simüle işlev",
+      "effect": "değişti",
+      "reason": "Teknik test için önceden verilen hüküm; gerçek yorum değildir.",
+      "anchors": [
+        {
+          "segment": "S2",
+          "start": 0,
+          "end": 30,
+          "quote": "On fête la moisson au village."
+        },
+        {
+          "segment": "T2",
+          "start": 0,
+          "end": 31,
+          "quote": "Köyde harman şenliği yapılıyor."
+        }
+      ],
+      "alternatives": [
+        {
+          "effect": "belirsiz",
+          "reason": "SENTETİK alternatif"
+        }
+      ]
+    },
+    {
+      "id": "Z03",
+      "dimension": "söylem_işlevi",
+      "operation": "ikame",
+      "operation_note": "SENTETİK test girdisi",
+      "function": "Simüle işlev",
+      "effect": "kısmen_korundu",
+      "reason": "Teknik test için önceden verilen hüküm; gerçek yorum değildir.",
+      "anchors": [
+        {
+          "segment": "S3",
+          "start": 0,
+          "end": 40,
+          "quote": "Les voyageurs passent par la porte nord."
+        },
+        {
+          "segment": "S4",
+          "start": 0,
+          "end": 40,
+          "quote": "Les voisins passent par la petite porte."
+        },
+        {
+          "segment": "T3",
+          "start": 0,
+          "end": 31,
+          "quote": "Yolcular büyük kapıdan geçiyor."
+        },
+        {
+          "segment": "T4",
+          "start": 0,
+          "end": 31,
+          "quote": "Komşular küçük kapıdan geçiyor."
+        },
+        {
+          "segment": "S5",
+          "start": 0,
+          "end": 34,
+          "quote": "Les voisins entrent par une porte."
+        }
+      ],
+      "alternatives": [
+        {
+          "effect": "belirsiz",
+          "reason": "SENTETİK alternatif"
+        }
+      ]
+    }
+  ],
+  "alignments": [
+    {
+      "id": "A1",
+      "source": [
+        "S1"
+      ],
+      "target": [
+        "T1"
+      ]
+    },
+    {
+      "id": "A2",
+      "source": [
+        "S2"
+      ],
+      "target": [
+        "T2"
+      ]
+    },
+    {
+      "id": "A3",
+      "source": [
+        "S3",
+        "S4"
+      ],
+      "target": [
+        "T3",
+        "T4"
+      ]
+    }
+  ]
+}
