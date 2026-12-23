@@ -7,9 +7,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cevirizi import VERSION, report, store
+from cevirizi import VERSION, lexicon, report, store
 from cevirizi.analyze import analyze
 from cevirizi.model import load
+from tests.test_v03 import cards, project
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMO = ROOT / "examples" / "sentetik_tr_en.json"
@@ -67,6 +68,70 @@ class V04(unittest.TestCase):
             self.assertTrue(text.startswith("card_id,"))
             clash = run("analyze", str(DEMO), "--csv", str(out), "--md", str(out))
             self.assertEqual(clash.returncode, 2)
+
+# 0.4 sözlük adayları: her biri için kurmaca bir cümle çifti ve beklenen işlem betimlemesi.
+NEW_CONCEPTS = [
+    ("türk_kahvesi", "Türk kahvesi içtik.", "We drank coffee.", "genelleştirme"),
+    ("dolma_sarma", "Sarma sardık.", "We made dolma.", "ödünçleme"),
+    ("mantı", "Mantı yaptık.", "We made dumplings.", "genelleştirme"),
+    ("ayran", "Ayran içti.", "He drank ayran.", "ödünçleme"),
+    ("semaver", "Semaveri yaktı.", "She lit the samovar.", "ödünçleme"),
+    ("tespih", "Tespihini çekti.", "He fingered his rosary.", "ikame"),
+    ("seccade", "Seccadeyi serdi.", "She spread the prayer rug.", "ödünçleme"),
+    ("hamam", "Hamama gittiler.", "They went to the sauna.", "ikame"),
+    ("mahalle", "Mahallede herkes tanırdı.", "Everyone in the neighbourhood knew.", "genelleştirme"),
+    ("konak", "Konakta yaşardı.", "She lived in the mansion.", "genelleştirme"),
+    ("kahvehane", "Kahvehanede oturdu.", "He sat in the pub.", "ikame"),
+    ("kurban", "Kurban kesildi.", "The sacrifice was made.", "genelleştirme"),
+    ("kız_isteme", "Kız istemeye gittiler.", "They went to propose.", "ikame"),
+    ("sahur", "Sahura kalktık.", "We got up for breakfast.", "genelleştirme"),
+    ("kısmet", "Bu bir kısmet.", "It was fate.", "genelleştirme"),
+    ("muska", "Muskayı taktı.", "She wore the amulet.", "ödünçleme"),
+    ("hacı", "Hacı amca geldi.", "The pilgrim came.", "genelleştirme"),
+    ("hoca", "Hoca konuştu.", "The teacher spoke.", "genelleştirme"),
+    ("kadı", "Kadı karar verdi.", "The judge decided.", "genelleştirme"),
+]
+
+class Lexicon04(unittest.TestCase):
+    def test_every_concept_function_is_a_known_dimension(self):
+        from cevirizi.model import DIMENSION_GROUPS
+        for c in lexicon.CONCEPTS:
+            with self.subTest(c["key"]):
+                self.assertIn(c["function"], DIMENSION_GROUPS[c["group"]])
+
+    def test_new_concepts_tr_en(self):
+        self.assertEqual({k for k, *_ in NEW_CONCEPTS} - {c["key"] for c in lexicon.CONCEPTS}, set())
+        for key, src, tgt, op in NEW_CONCEPTS:
+            with self.subTest(key):
+                found = cards(project([src], [tgt]), "kavram:" + key)
+                self.assertEqual(len(found), 1)
+                self.assertEqual(found[0]["operation"], op)
+                self.assertEqual(found[0]["effect"], "belirsiz")
+
+    def test_new_concepts_en_tr_do_not_break(self):
+        for key, src, tgt, _ in NEW_CONCEPTS:
+            with self.subTest(key):
+                cards(project([tgt], [src], sl="en", tl="tr"))
+
+    def test_new_kinship_terms(self):
+        for src, tgt in (("Babaannem geldi.", "My grandmother came."), ("Dedem uyudu.", "Grandpa slept."),
+                         ("Görümcesi aradı.", "Her sister-in-law called."),
+                         ("Kayınvalidesi geldi.", "Her mother-in-law came."),
+                         ("Kayınpederi sustu.", "His father-in-law was silent.")):
+            with self.subTest(src):
+                self.assertTrue(cards(project([src], [tgt]), "akrabalık"))
+
+    def test_new_formulas(self):
+        for src, tgt in (("Afiyet olsun.", "Enjoy your meal."), ("Hayırlı olsun.", "Congratulations."),
+                         ("Allah rahmet eylesin.", "May he rest in peace."), ("Güle güle kullan.", "Enjoy it."),
+                         ("Kervan yolda düzülür.", "We will sort it out on the way.")):
+            with self.subTest(src):
+                self.assertTrue(cards(project([src], [tgt]), "kalıp"))
+        self.assertTrue(cards(project(["Speak of the devil."], ["İti an çomağı hazırla."], sl="en", tl="tr"), "kalıp"))
+
+    def test_rule_version_marks_development(self):
+        from cevirizi import RULE_VERSION
+        self.assertTrue(RULE_VERSION.startswith("kural-0.4"))
 
 if __name__ == "__main__":
     unittest.main()

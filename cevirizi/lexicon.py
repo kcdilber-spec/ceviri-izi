@@ -65,6 +65,46 @@ CONCEPTS = [
             borrow=r"inshallah|mashallah", general=r"god willing|hopefully|thank god|god bless"),
     concept("unvan_tarihî", "kültürel_nesne_ritüel", "tarih", "paşa|efendi|ağa", r"pasha|effendi|agha",
             borrow=r"pasha|effendi|agha|aga", general=r"sir|master|general|lord"),
+    # 0.4 adayları (uzman gözden geçirmesi bekliyor).
+    concept("türk_kahvesi", "kültürel_nesne_ritüel", "yemek", "türk kahve", r"turkish coffee",
+            borrow=r"turkish coffee", general=r"coffee"),
+    concept("dolma_sarma", "kültürel_nesne_ritüel", "yemek", "dolma|sarma", r"dolmas?|sarmas?",
+            borrow=r"dolmas?|sarmas?", general=r"stuffed (?:peppers?|leaves|vine leaves|grape leaves)|dish(?:es)?"),
+    concept("mantı", "kültürel_nesne_ritüel", "yemek", "mantı", r"mant[ıi]",
+            borrow=r"mant[ıi]", general=r"dumplings?|ravioli|pasta"),
+    concept("ayran", "kültürel_nesne_ritüel", "yemek", "ayran", r"ayran",
+            borrow=r"ayran", general=r"yogh?urt drink|buttermilk|drinks?"),
+    concept("semaver", "kültürel_nesne_ritüel", "nesne", "semaver", r"samovars?",
+            borrow=r"samovars?|semaver", general=r"urns?|kettles?|teapots?"),
+    concept("tespih", "kültürel_nesne_ritüel", "nesne", "tesbih|tespih", r"prayer beads|worry beads|tesbih",
+            borrow=r"tesbih|tespih", substitute=r"rosar(?:y|ies)", general=r"beads"),
+    concept("seccade", "kültürel_nesne_ritüel", "nesne", "seccade", r"prayer (?:rug|mat)s?",
+            borrow=r"prayer (?:rug|mat)s?|seccade", general=r"rugs?|carpets?|mats?"),
+    concept("hamam", "kültürel_nesne_ritüel", "nesne", "hamam", r"hamm?ams?|turkish baths?",
+            borrow=r"hamm?ams?|turkish baths?", substitute=r"saunas?|spas?", general=r"bath(?:house)?s?"),
+    concept("mahalle", "kültürel_nesne_ritüel", "kültürel_gönderge", "mahalle", r"mahalle",
+            borrow=r"mahalle", general=r"neighbou?rhoods?|quarters?|distric?ts?|streets?"),
+    concept("konak", "kültürel_nesne_ritüel", "kültürel_gönderge", "kona[kğ]", r"konak",
+            borrow=r"konak", general=r"mansions?|villas?|houses?"),
+    concept("kahvehane", "kültürel_nesne_ritüel", "kültürel_gönderge", "kahvehane|kıraathane", r"coffee ?houses?",
+            borrow=r"coffee ?houses?|kahvehane", substitute=r"pubs?|bars?", general=r"caf[eé]s?"),
+    concept("kurban", "kültürel_nesne_ritüel", "ritüel", "kurban", r"kurban|eid al-adha",
+            borrow=r"kurban|eid al-adha", general=r"sacrifices?|offerings?"),
+    concept("kız_isteme", "kültürel_nesne_ritüel", "ritüel", "kız iste(?:me|mek|meye|meğe)", r"ask(?:ed|ing)? for (?:her|the girl[’']s) hand",
+            borrow=r"ask(?:ed|ing)? for (?:her|the girl[’']s) hand", substitute=r"propos(?:al|ed|e)",
+            general=r"engagement|visit"),
+    concept("sahur", "kültürel_nesne_ritüel", "ritüel", "sahur", r"suhoor|sahur",
+            borrow=r"suhoor|sahur", general=r"breakfast|(?:pre-dawn|early) meal"),
+    concept("kısmet", "kültürel_nesne_ritüel", "inanç", "kısmet", r"kismet",
+            borrow=r"kismet", general=r"fate|destiny|luck"),
+    concept("muska", "kültürel_nesne_ritüel", "inanç", "muska", r"amulets?|talismans?",
+            borrow=r"amulets?|talismans?|muska", general=r"charms?"),
+    concept("hacı", "kültürel_nesne_ritüel", "tarih", "hacı", r"hajj?is?|hadji",
+            borrow=r"hajj?i|hadji", general=r"pilgrims?"),
+    concept("hoca", "kültürel_nesne_ritüel", "tarih", "hoca", r"hodja|hoja",
+            borrow=r"hodja|hoja", general=r"teachers?|imams?|preachers?|masters?"),
+    concept("kadı", "kültürel_nesne_ritüel", "tarih", "kadı", r"[ckq]adis?",
+            borrow=r"[ckq]adi", general=r"judges?"),
 ]
 
 # EN→TR yönünde yalnız hedefte görülürse "ekleme/yerlileştirme adayı" sayılmak için kullanılır.
@@ -78,9 +118,18 @@ KIN = {
     "yenge": {"en": r"sister-in-law|aunt(?:ie|y)?", "kind": "akrabalık"},
     "enişte": {"en": r"brother-in-law|uncle", "kind": "akrabalık"},
     "bacanak": {"en": r"brother-in-law", "kind": "akrabalık"},
+    # 0.4 adayları: Türkçedeki ayrım İngilizcede çoğu kez tek sözcüğe iner.
+    "anneanne|babaanne": {"en": r"grand(?:mother|ma|mom|mum)|granny|nan(?:a|na)?", "kind": "akrabalık"},
+    "dede": {"en": r"grand(?:father|pa|dad)|grandad", "kind": "akrabalık"},
+    "görümce|baldız|elti": {"en": r"sister-in-law", "kind": "akrabalık"},
+    "kayınbirader": {"en": r"brother-in-law", "kind": "akrabalık"},
+    "kaynana|kayınvalide": {"en": r"mother-in-law", "kind": "akrabalık"},
+    "kayınpeder": {"en": r"father-in-law", "kind": "akrabalık"},
 }
-EN_KIN = en(r"aunt(?:ie|y)?|uncle|(?:older |elder |big )?(?:sister|brother)|sis|bro|(?:sister|brother)-in-law")
-TR_KIN_ANY = tr("abla|abi|ağabey|teyze|hala|amca|dayı|yenge|enişte|bacanak|kardeş")
+EN_KIN = en(r"aunt(?:ie|y)?|uncle|(?:older |elder |big )?(?:sister|brother)|sis|bro|(?:sister|brother|mother|father)-in-law"
+            r"|grand(?:mother|ma|mom|mum|father|pa|dad)|granny|grandad")
+TR_KIN_ANY = tr("abla|abi|ağabey|teyze|hala|amca|dayı|yenge|enişte|bacanak|kardeş"
+                "|anneanne|babaanne|dede|görümce|baldız|elti|kayınbirader|kaynana|kayınvalide|kayınpeder")
 
 # Kalıp ifadeler. Karşılığın işlevi sözlükten çıkarılamaz; yalnız inceleme sorusu açılır.
 FORMULAS = {
@@ -90,12 +139,23 @@ FORMULAS = {
            r"başın(?:ız)? sağ olsun": "başsağlığı",
            r"gözün(?:üz)? aydın": "sevinç paylaşımı",
            r"damlaya damlaya göl olur": "atasözü",
-           r"armut piş ağzıma düş": "deyim"},
+           r"armut piş ağzıma düş": "deyim",
+           r"afiyet olsun": "iyi dilek (yemek)",
+           r"hayırlı olsun": "kutlama/iyi dilek",
+           r"allah rahmet eylesin|nur içinde yatsın": "başsağlığı (dinî kalıp)",
+           r"sıhhatler olsun": "iyi dilek (yıkanma/tıraş sonrası)",
+           r"güle güle kullan": "iyi dilek (yeni eşya)",
+           r"üzümünü ye,? bağını sorma": "atasözü",
+           r"kervan yolda düzülür": "atasözü"},
     "en": {r"break a leg": "deyim: iyi şans dileği",
            r"piece of cake": "deyim: kolaylık",
            r"raining cats and dogs": "deyim: sağanak",
            r"kick(?:ed)? the bucket": "deyim: ölüm (hafifseyici)",
-           r"bless you": "iyi dilek kalıbı"},
+           r"bless you": "iyi dilek kalıbı",
+           r"speak of the devil": "deyim: söz edilen kişinin gelişi",
+           r"once in a blue moon": "deyim: çok seyrek",
+           r"cost(?:s|ing)? an arm and a leg": "deyim: çok pahalı",
+           r"spill(?:ed|ing)? the beans": "deyim: sır açma"},
 }
 
 HOSPITALITY = {

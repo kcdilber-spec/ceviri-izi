@@ -133,7 +133,8 @@ def concept_cards(project, al, sl, tl, mode):
         elif not tgt:
             note = "Listede karşılık bulunamadı; eksiltme, başka sözcükle aktarım veya telafi olabilir."
         cards.append(candidate(
-            al, {"yemek": "yemek", "ritüel": "ritüel", "inanç": "inanç", "tarih": "tarih"}[c["function"]],
+            al, {"yemek": "yemek", "ritüel": "ritüel", "inanç": "inanç", "tarih": "tarih", "nesne": "nesne",
+                 "kültürel_gönderge": "kültürel_gönderge"}[c["function"]],
             operation, note, function, src + support + tgt, rule="kavram:" + c["key"],
             reason="Sözlük işareti" + (" ve paragraf bağlamı işareti." if functions else
                                       "; bağlamla ilişkilendirilemedi."),
