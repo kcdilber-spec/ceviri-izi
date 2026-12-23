@@ -6,7 +6,7 @@
 Translation Trace is a local, rule-based research prototype for examining cultural and narratological shifts in aligned source and target texts. It records evidence spans and human annotations rather than producing translations or a translation-quality score. Automated candidate generation is limited to Turkish↔English; other language pairs support manually authored cards.
 
 ## Durum / Status
-**0.3.0-rc3 — araştırma prototipi; yayın hazırlık adayı.** Yerel teknik kabulde Python 3.11, 3.12 ve 3.13 (Linux) üzerinde 114/114 yazılım testi ve bilinen 10 çiftlik pilotta 8/8 eski atıf uyarısının korunması doğrulandı. Bu sonuçlar çeviri doğruluğu veya bağımsız bilimsel geçerlik ölçümü değildir. GitLab için oluşturulan bu ayrı pakette tarihî pasajlar yerine tamamen kurmaca kaynak-kapısı test girdileri kullanılır. Testler GitLab CI'da da Python 3.11, 3.12 ve 3.13 üzerinde geçmektedir. Mac/Safari görsel kabulü ve yeni uzman kör testi henüz yapılmadı.
+**0.4.0 — araştırma prototipi.** Python 3.11, 3.12 ve 3.13 (Linux) üzerinde 129 yazılım testi yerelde ve GitLab CI'da geçmektedir. Sözlükte 73 kültürel öğe, 16 akrabalık terimi kümesi ve 43 kalıp ifade vardır; 0.4 ile eklenenler uzman gözden geçirmesi bekleyen adaylardır. 0.3.0-rc3 sürümünde bilinen 10 çiftlik pilotta 8/8 eski atıf uyarısının korunduğu doğrulanmıştı. Bu sonuçlar çeviri doğruluğu veya bağımsız bilimsel geçerlik ölçümü değildir. Pakette tarihî pasajlar yerine tamamen kurmaca kaynak-kapısı test girdileri kullanılır. Mac/Safari görsel kabulü ve yeni uzman kör testi henüz yapılmadı.
 
 - Kanıt ile yorum ayrı tutulur.
 - Üç bağlam kipi: odak, önceki, geriye dönük bütün metin.
@@ -23,6 +23,8 @@ python3 -B izi.py serve examples/sentetik_tr_en.json kararlar.jsonl
 Açın: http://127.0.0.1:8765/ · Durdurmak için Ctrl+C. Örnek tamamen kurmacadır; akademik veri değildir. Karar kaydını özel tutun.
 
 ```bash
+python3 -B izi.py --version
+python3 -B izi.py analyze examples/sentetik_tr_en.json --csv kartlar.csv   # kartları tablo programında kodlamak için
 python3 -B izi.py --help
 python3 -B scripts/run_tests.py --suite main --junit reports/main.xml
 python3 -B scripts/run_tests.py --suite legacy --junit reports/legacy.xml
@@ -35,7 +37,7 @@ python3 -B scripts/run_tests.py --suite context --junit reports/context.xml
 The software does not establish a translator's intention, cultural correctness, audience response or scholarly validity. Candidate flags require a researcher’s assessment. No public corpus or blind benchmark is bundled.
 
 ## Atıf / Citation
-Sürüm 0.3.0-rc3: [10.5281/zenodo.25524152](https://doi.org/10.5281/zenodo.25524152). Tüm sürümler: [10.5281/zenodo.25524151](https://doi.org/10.5281/zenodo.25524151). Atıf bilgisi için [CITATION.cff](CITATION.cff). Hakemli yayın iddiası yoktur.
+Tüm sürümler: [10.5281/zenodo.25524151](https://doi.org/10.5281/zenodo.25524151). Sürüm 0.3.0-rc3: [10.5281/zenodo.25524152](https://doi.org/10.5281/zenodo.25524152). Sürüm 0.4.0'ın DOI'si, sürüm GitHub kopyasında yayımlanınca Zenodo'da oluşur. Atıf bilgisi için [CITATION.cff](CITATION.cff). Hakemli yayın iddiası yoktur.
 
 ## Lisans / License
 Kod, [MIT lisansı](LICENSE) kapsamında hazırlanmıştır. Üçüncü taraf edebî pasajlar ve özel karar günlükleri bu pakete dahil değildir.

@@ -17,9 +17,11 @@ def _distinct(inputs, outputs):
 
 def parser():
     ap = argparse.ArgumentParser(prog="izi.py", description="Çeviri İzi " + VERSION)
+    ap.add_argument("--version", action="version", version="Çeviri İzi " + VERSION)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("analyze", help="projeyi çözümle ve rapor yaz")
     p.add_argument("project"); p.add_argument("--log"); p.add_argument("--json"); p.add_argument("--md"); p.add_argument("--html")
+    p.add_argument("--csv", help="kartları tablo için CSV olarak yaz")
     p = sub.add_parser("review", help="bir karta sürümlü karar ekle")
     p.add_argument("project"); p.add_argument("log"); p.add_argument("card_id")
     p.add_argument("--reviewer", required=True); p.add_argument("--decision", required=True, choices=store.DECISIONS)
@@ -50,7 +52,7 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         if args.cmd == "analyze":
-            _distinct([args.project, args.log], [args.json, args.md, args.html])
+            _distinct([args.project, args.log], [args.json, args.md, args.html, args.csv])
             project = load(args.project)
             result = analyze(project, args.context_mode)
             if args.log:
@@ -61,7 +63,9 @@ def main(argv=None):
                 Path(args.md).write_text(report.markdown(project, result), encoding="utf-8")
             if args.html:
                 Path(args.html).write_text(report.html(project, result), encoding="utf-8")
-            if not (args.json or args.md or args.html):
+            if args.csv:
+                Path(args.csv).write_text(report.csv_text(result), encoding="utf-8-sig")
+            if not (args.json or args.md or args.html or args.csv):
                 print(report.markdown(project, result), end="")
             else:
                 print(json.dumps({"kart": len(result["cards"]), "uyarı": result["warnings"]}, ensure_ascii=False))
