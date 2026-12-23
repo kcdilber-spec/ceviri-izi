@@ -23,6 +23,8 @@ python3 -B izi.py serve examples/sentetik_tr_en.json kararlar.jsonl
 Açın: http://127.0.0.1:8765/ · Durdurmak için Ctrl+C. Örnek tamamen kurmacadır; akademik veri değildir. Karar kaydını özel tutun.
 
 ```bash
+python3 -B izi.py --version
+python3 -B izi.py analyze examples/sentetik_tr_en.json --csv kartlar.csv   # kartları tablo programında kodlamak için
 python3 -B izi.py --help
 python3 -B scripts/run_tests.py --suite main --junit reports/main.xml
 python3 -B scripts/run_tests.py --suite legacy --junit reports/legacy.xml

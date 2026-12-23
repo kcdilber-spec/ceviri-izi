@@ -212,3 +212,32 @@ def html(project, result, token=None, nonce="izi", message=""):
         f"<h2>Belgeler ve kaynaklar</h2><ul>{sources}</ul><p><small>Bağlantının açılması tarihî doğruluk anlamına gelmez.</small></p>"
         f"<h2>Kartlar ({len(cards)})</h2>{''.join(cards)}"
         f'<script nonce="{nonce}">{JS}</script></body></html>')
+
+
+CSV_FIELDS = ("card_id", "alignment", "group", "dimension", "operation", "effect", "function", "reason",
+              "source_quotes", "target_quotes", "flags", "evidence_gate", "last_decision", "last_reviewer",
+              "rule_version", "software_version")
+
+def _cell(value):
+    """Tablo programının formül sanabileceği hücreleri başına ' koyarak metin olarak işaretler."""
+    value = str(value)
+    return "'" + value if value[:1] in ("=", "+", "-", "@", "\t", "\r") else value
+
+def csv_text(result):
+    """Kartları tablo programında kodlamak için CSV olarak verir (her kart bir satır)."""
+    import csv, io
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=CSV_FIELDS, lineterminator="\n")
+    w.writeheader()
+    for c in result["cards"]:
+        quotes = lambda side: " | ".join(a["quote"] for a in c.get("anchors", []) if a.get("side") == side)
+        last = (c.get("history") or [{}])[-1]
+        row = {"card_id": c.get("card_id", ""), "alignment": c.get("alignment", ""), "group": c.get("group", ""),
+               "dimension": c.get("dimension", ""), "operation": c.get("operation", ""),
+               "effect": c.get("effect", ""), "function": c.get("function", ""), "reason": c.get("reason", ""),
+               "source_quotes": quotes("source"), "target_quotes": quotes("target"),
+               "flags": " | ".join(map(str, c.get("flags", []))), "evidence_gate": c.get("evidence_gate", ""),
+               "last_decision": last.get("decision", ""), "last_reviewer": last.get("reviewer", ""),
+               "rule_version": c.get("rule_version", ""), "software_version": c.get("software_version", "")}
+        w.writerow({k: _cell(v) for k, v in row.items()})
+    return buf.getvalue()
