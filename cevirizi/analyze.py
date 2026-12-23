@@ -102,7 +102,9 @@ def concept_cards(project, al, sl, tl, mode):
                    and not re.match(lx.PERSON_TITLE_AFTER,
                                     project["segments"][h["segment"]]["text"][h["end"]:])
                    and not re.match(lx.EXCLUDE_AFTER.get(c["key"], r"(?!)"),
-                                    fold(project["segments"][h["segment"]]["text"][h["end"]:], "tr"))]
+                                    fold(project["segments"][h["segment"]]["text"][h["end"]:], "tr"))
+                   and not re.search(lx.EXCLUDE_BEFORE.get(c["key"], r"(?!)"),
+                                     fold(project["segments"][h["segment"]]["text"][:h["start"]], "tr"))]
         if not src:
             continue
         functions, support = [], []
@@ -282,6 +284,9 @@ def kin_cards(project, al, sl, tl, baglam, mode):
             (hit["start"] == 0 or text[:hit["start"]].rstrip()[-1:] in ",“\"") else "belirlenemedi")
         if sl == "tr" and word.startswith("hala") and usage not in ("seslenme", "unvan_gibi_kullanım", "gönderimsel"):
             continue  # "hala" çoğunlukla "hâlâ"dır; açık kullanım yoksa kart açılmaz
+        if sl == "tr" and any(word.startswith(k) and re.match(p, fold(text[hit["end"]:], "tr"))
+                              for k, p in lx.KIN_EXCLUDE_AFTER.items()):
+            continue  # özel ad (ör. Dede Korkut)
         if sl == "tr":
             english = next((v["en"] for k, v in lx.KIN.items() if re.match("(?:" + k + ")", word)), None)
             tgt = find(project, al["target"], lx.en(english) if english else None, tl)

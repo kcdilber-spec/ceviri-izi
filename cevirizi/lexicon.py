@@ -139,6 +139,53 @@ CONCEPTS = [
     concept("unvan_saray", "kültürel_nesne_ritüel", "tarih", "sadrazam|padişah", r"grand viziers?|padishahs?",
             borrow=r"grand viziers?|sadrazam|padishahs?|padişah", substitute=r"prime ministers?|kings?|emperors?",
             general=r"sultans?|rulers?|ministers?"),
+    # 0.4 üçüncü dalga adayları (uzman gözden geçirmesi bekliyor).
+    concept("kebap", "kültürel_nesne_ritüel", "yemek", "keba[pb]", r"kebabs?|kebap",
+            borrow=r"kebabs?|kebap|kabobs?", general=r"grilled meat|meat|roast"),
+    concept("köfte", "kültürel_nesne_ritüel", "yemek", "köfte", r"k[oö]fte",
+            borrow=r"k[oö]ftes?", general=r"meatballs?|patt(?:y|ies)|burgers?"),
+    concept("kaymak", "kültürel_nesne_ritüel", "yemek", "kayma[kğ]", r"kaymak",
+            borrow=r"kaymak", substitute=r"clotted cream", general=r"cream"),
+    concept("pekmez", "kültürel_nesne_ritüel", "yemek", "pekmez", r"pekmez|grape molasses",
+            borrow=r"pekmez|grape molasses", substitute=r"treacle|maple syrup", general=r"molasses|syrup"),
+    concept("sucuk", "kültürel_nesne_ritüel", "yemek", "sucu[kğ]", r"sucuk|sujuk",
+            borrow=r"sucuk|sujuk", substitute=r"pepperoni|chorizo|salami", general=r"sausages?"),
+    concept("pastırma", "kültürel_nesne_ritüel", "yemek", "pastırma", r"pastirma|basturma",
+            borrow=r"past[ıi]rma|basturma", substitute=r"pastrami|bacon|ham", general=r"cured meat|dried meat|meat"),
+    concept("künefe", "kültürel_nesne_ritüel", "yemek", "künefe", r"k[uü]nefe|kn[ae]f[eh]h?",
+            borrow=r"k[uü]nefe|kn[ae]f[eh]h?", general=r"desserts?|pastr(?:y|ies)|sweets?"),
+    concept("şalvar", "kültürel_nesne_ritüel", "nesne", "şalvar", r"shalwars?|salwars?",
+            borrow=r"shalwars?|salwars?|şalvar", substitute=r"harem pants|pyjamas?|pajamas?",
+            general=r"(?:baggy )?trousers|pants"),
+    concept("fes", "kültürel_nesne_ritüel", "nesne", "fes", r"fez(?:zes)?",
+            borrow=r"fez(?:zes)?", general=r"hats?|caps?"),
+    concept("sedir", "kültürel_nesne_ritüel", "nesne", "sedir", r"divans?",
+            borrow=r"divans?|sedir", substitute=r"couch(?:es)?|sofas?", general=r"benches|bench|seats?"),
+    concept("cumba", "kültürel_nesne_ritüel", "kültürel_gönderge", "cumba", r"oriels?|bay windows?",
+            borrow=r"cumba|oriel(?: windows?)?", substitute=r"bay windows?", general=r"windows?|balcon(?:y|ies)"),
+    concept("yalı", "kültürel_nesne_ritüel", "kültürel_gönderge", "yalı", r"yal[ıi]",
+            borrow=r"yal[ıi]", general=r"waterside (?:mansion|house|villa)s?|mansions?|villas?|houses?"),
+    concept("bedesten", "kültürel_nesne_ritüel", "kültürel_gönderge", "bedesten|kapalıçarşı", r"bedesten|grand bazaar|covered (?:bazaar|market)",
+            borrow=r"bedesten|grand bazaar|covered (?:bazaar|market)", substitute=r"shopping (?:mall|centre|center)s?|malls?",
+            general=r"bazaars?|markets?"),
+    concept("kervansaray", "kültürel_nesne_ritüel", "kültürel_gönderge", "kervansaray|kervan saray", r"caravanserai|caravansary",
+            borrow=r"caravanserai|caravansary|kervansaray", substitute=r"motels?|hotels?", general=r"inns?|hostels?"),
+    concept("cenaze_namazı", "kültürel_nesne_ritüel", "ritüel", "cenaze namaz", r"funeral prayers?|janazah?",
+            borrow=r"janazah?(?: prayer)?|funeral prayers?", substitute=r"requiem|mass", general=r"funeral|service|ceremony"),
+    concept("asker_uğurlama", "kültürel_nesne_ritüel", "ritüel", "asker uğurlama", r"send-?off",
+            borrow=r"asker u[gğ]urlama", substitute=r"farewell party|leaving do", general=r"send-?offs?|farewells?|part(?:y|ies)"),
+    concept("lohusa", "kültürel_nesne_ritüel", "ritüel", "lohusa|loğusa", r"lohusa",
+            borrow=r"lohusa|lo[gğ]usa", general=r"new mothers?|mothers?|confinement"),
+    concept("kurşun_dökme", "kültürel_nesne_ritüel", "inanç", "kurşun dök\\w*", r"lead[- ]pouring",
+            borrow=r"lead[- ]pouring", substitute=r"fortune[- ]telling", general=r"rituals?|ceremon(?:y|ies)"),
+    concept("dilek_ağacı", "kültürel_nesne_ritüel", "inanç", "dilek ağac", r"wishing trees?",
+            borrow=r"wishing trees?", general=r"trees?"),
+    concept("derviş", "kültürel_nesne_ritüel", "tarih", "derviş", r"dervish(?:es)?",
+            borrow=r"dervish(?:es)?|derviş", substitute=r"monks?|friars?", general=r"holy m[ae]n|mystics?|ascetics?"),
+    concept("yeniçeri", "kültürel_nesne_ritüel", "tarih", "yeniçeri", r"janiss?aries|janiss?ary",
+            borrow=r"janiss?ar(?:y|ies)|yeniçeri", general=r"soldiers?|infantry|guards?"),
+    concept("molla", "kültürel_nesne_ritüel", "tarih", "molla", r"mullahs?|mollas?",
+            borrow=r"mullahs?|mollas?", substitute=r"priests?|vicars?", general=r"clerics?|scholars?|preachers?"),
 ]
 
 # EN→TR yönünde yalnız hedefte görülürse "ekleme/yerlileştirme adayı" sayılmak için kullanılır.
@@ -159,11 +206,12 @@ KIN = {
     "kayınbirader": {"en": r"brother-in-law", "kind": "akrabalık"},
     "kaynana|kayınvalide": {"en": r"mother-in-law", "kind": "akrabalık"},
     "kayınpeder": {"en": r"father-in-law", "kind": "akrabalık"},
+    "torun": {"en": r"grand(?:child|children|son|daughter)s?", "kind": "akrabalık"},
 }
 EN_KIN = en(r"aunt(?:ie|y)?|uncle|(?:older |elder |big )?(?:sister|brother)|sis|bro|(?:sister|brother|mother|father)-in-law"
-            r"|grand(?:mother|ma|mom|mum|father|pa|dad)|granny|grandad")
+            r"|grand(?:mother|ma|mom|mum|father|pa|dad|child|children|son|daughter)s?|granny|grandad")
 TR_KIN_ANY = tr("abla|abi|ağabey|teyze|hala|amca|dayı|yenge|enişte|bacanak|kardeş"
-                "|anneanne|babaanne|dede|görümce|baldız|elti|kayınbirader|kaynana|kayınvalide|kayınpeder")
+                "|anneanne|babaanne|dede|görümce|baldız|elti|kayınbirader|kaynana|kayınvalide|kayınpeder|torun")
 
 # Kalıp ifadeler. Karşılığın işlevi sözlükten çıkarılamaz; yalnız inceleme sorusu açılır.
 FORMULAS = {
@@ -186,7 +234,13 @@ FORMULAS = {
            r"allah kavuştursun": "iyi dilek (ayrılık)",
            r"çok yaşa": "iyi dilek (hapşırık)",
            r"hayırlısı(?: olsun)?": "iyi dilek (belirsiz sonuç)",
-           r"iti an,? çomağı hazırla": "atasözü"},
+           r"iti an,? çomağı hazırla": "atasözü",
+           r"ellerin(?:ize)? dert görmesin": "emek takdiri",
+           r"allah'?a emanet ol": "iyi dilek (vedalaşma)",
+           r"bereketli olsun": "iyi dilek (kazanç/sofra)",
+           r"nazar değmesin": "nazar kalıbı",
+           r"sakla samanı,? gelir zamanı": "atasözü",
+           r"ayağını yorganına göre uzat": "atasözü"},
     "en": {r"break a leg": "deyim: iyi şans dileği",
            r"piece of cake": "deyim: kolaylık",
            r"raining cats and dogs": "deyim: sağanak",
@@ -199,7 +253,11 @@ FORMULAS = {
            r"bit(?:e|es|ing) the bullet": "deyim: katlanmak",
            r"under the weather": "deyim: hafif hasta",
            r"let(?:s|ting)? the cat out of the bag": "deyim: sır açma",
-           r"(?:it'?s|it is) all greek to me": "deyim: anlaşılmazlık"},
+           r"(?:it'?s|it is) all greek to me": "deyim: anlaşılmazlık",
+           r"the ball is in (?:your|his|her|their|my|our) court": "deyim: sıra karşı tarafta",
+           r"beat(?:ing|s)? around the bush": "deyim: lafı dolandırmak",
+           r"hit(?:s|ting)? the sack": "deyim: yatmak",
+           r"when pigs fly": "deyim: asla"},
 }
 
 HOSPITALITY = {
@@ -226,6 +284,14 @@ EXCLUDE = {
 # Eşleşmenin hemen ardından gelirse kavram sayılmayan sözler (küçük harfli metin üzerinde).
 EXCLUDE_AFTER = {
     "kurban": r"\s+ol(?:ay[ıi]m|ur|sun|dugum|duğum)",  # "kurban olayım" gibi sevgi sözleri
+}
+# Eşleşmenin hemen önünde gelirse kavram sayılmayan sözler (küçük harfli metin üzerinde).
+EXCLUDE_BEFORE = {
+    "dolma_sarma": r"(?:yara\w*|kol\w*|bacağ\w*|ayağ\w*|el\w*|baş\w*|bandaj\w*|sargı\w*|bez\w*)\s+$",  # sarmak fiili
+}
+# Akrabalık sözcüğünün ardından gelirse kart açılmayan özel adlar.
+KIN_EXCLUDE_AFTER = {
+    "dede": r"\s+korkut",
 }
 NOT_MODAL = {"gümüş", "yemiş", "kamış", "yemişi"}
 PERSON_TITLE_AFTER = r"\s+(?:[Bb]ey|[Hh]anım)(?!\w)"

@@ -107,6 +107,29 @@ NEW_CONCEPTS = [
     ("kandil", "Kandil gecesi dua etti.", "She prayed on the holy night.", "genelleştirme"),
     ("adak", "Adağını yerine getirdi.", "She fulfilled her vow.", "genelleştirme"),
     ("unvan_saray", "Sadrazam geldi.", "The prime minister came.", "ikame"),
+    # üçüncü dalga
+    ("kebap", "Kebap yedik.", "We ate grilled meat.", "genelleştirme"),
+    ("köfte", "Köfte yaptı.", "She made meatballs.", "genelleştirme"),
+    ("kaymak", "Kaymak sürdü.", "He spread clotted cream.", "ikame"),
+    ("pekmez", "Pekmez içti.", "He drank grape molasses.", "ödünçleme"),
+    ("sucuk", "Sucuk kızarttı.", "She fried pepperoni.", "ikame"),
+    ("pastırma", "Pastırma aldı.", "He bought pastrami.", "ikame"),
+    ("künefe", "Künefe yedik.", "We ate dessert.", "genelleştirme"),
+    ("şalvar", "Şalvarını giydi.", "He put on his baggy trousers.", "genelleştirme"),
+    ("fes", "Fesini taktı.", "He put on his fez.", "ödünçleme"),
+    ("sedir", "Sedire oturdu.", "She sat on the sofa.", "ikame"),
+    ("cumba", "Cumbadan baktı.", "She looked from the bay window.", "ikame"),
+    ("yalı", "Yalıda yaşardı.", "She lived in the waterside mansion.", "genelleştirme"),
+    ("bedesten", "Bedestene gitti.", "He went to the market.", "genelleştirme"),
+    ("kervansaray", "Kervansarayda kaldılar.", "They stayed at the inn.", "genelleştirme"),
+    ("cenaze_namazı", "Cenaze namazı kılındı.", "The funeral was held.", "genelleştirme"),
+    ("asker_uğurlama", "Asker uğurlamaya gittik.", "We went to the farewell party.", "ikame"),
+    ("lohusa", "Lohusa kadın uyudu.", "The new mother slept.", "genelleştirme"),
+    ("kurşun_dökme", "Kurşun döktürdüler.", "They did fortune-telling.", "ikame"),
+    ("dilek_ağacı", "Dilek ağacına bez bağladı.", "She tied cloth to the wishing tree.", "ödünçleme"),
+    ("derviş", "Derviş döndü.", "The mystic whirled.", "genelleştirme"),
+    ("yeniçeri", "Yeniçeriler ayaklandı.", "The janissaries rebelled.", "ödünçleme"),
+    ("molla", "Molla konuştu.", "The cleric spoke.", "genelleştirme"),
 ]
 
 class Lexicon04(unittest.TestCase):
@@ -161,6 +184,24 @@ class Lexicon04(unittest.TestCase):
         self.assertEqual(len(cards(project(["Hoca konuştu."], ["The teacher spoke."]), "kavram:hoca")), 1)
         self.assertEqual(cards(project(["Sana kurban olayım."], ["I adore you."]), "kavram:kurban"), [])
         self.assertEqual(len(cards(project(["Kurban kesildi."], ["The sacrifice was made."]), "kavram:kurban")), 1)
+
+    def test_third_wave_formulas_and_kin(self):
+        for src, tgt in (("Ellerin dert görmesin.", "Thank you."), ("Allah'a emanet ol.", "Take care."),
+                         ("Nazar değmesin.", "Touch wood."), ("Ayağını yorganına göre uzat.", "Live within your means.")):
+            with self.subTest(src):
+                self.assertTrue(cards(project([src], [tgt]), "kalıp"))
+        for src in ("The ball is in your court.", "Stop beating around the bush.", "I will hit the sack.",
+                    "When pigs fly."):
+            with self.subTest(src):
+                self.assertTrue(cards(project([src], ["SENTETİK"], sl="en", tl="tr"), "kalıp"))
+        self.assertTrue(cards(project(["Torunu geldi."], ["Her grandson came."]), "akrabalık"))
+
+    def test_sarma_verb_and_dede_korkut_excluded(self):
+        self.assertEqual(cards(project(["Yarasını sarmaya başladı."], ["She began to bandage it."]),
+                               "kavram:dolma_sarma"), [])
+        self.assertEqual(len(cards(project(["Sarma sardık."], ["We made dolma."]), "kavram:dolma_sarma")), 1)
+        self.assertEqual(cards(project(["Dede Korkut anlattı."], ["Dede Korkut told."]), "akrabalık"), [])
+        self.assertEqual(len(cards(project(["Dedem uyudu."], ["Grandpa slept."]), "akrabalık")), 1)
 
     def test_rule_version_marks_development(self):
         from cevirizi import RULE_VERSION
