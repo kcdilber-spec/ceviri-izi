@@ -1,8 +1,8 @@
 # Changelog
-## Geliştirme (0.4 için, yayımlanmadı)
+## 0.4.0 — 2026-12-23
 - `analyze --csv`: kartlar tablo programında kodlanabilmesi için CSV olarak yazılır (her kart bir satır; kaynak/hedef alıntıları, son karar ve inceleyen). Formül gibi başlayan hücreler metin olarak işaretlenir.
 - `--version` seçeneği eklendi.
-- Sözlük adayları (uzman gözden geçirmesi bekliyor): 19 yeni kültürel öğe (ör. Türk kahvesi, mantı, semaver, hamam, mahalle, kahvehane, kız isteme, kısmet, hoca, kadı), 6 yeni akrabalık terimi kümesi (anneanne/babaanne, dede, görümce/baldız/elti, kayınbirader, kaynana/kayınvalide, kayınpeder), 7 Türkçe ve 4 İngilizce kalıp ifade. Kural sürümü `kural-0.4.0-dev1`.
+- Sözlük adayları (uzman gözden geçirmesi bekliyor): 19 yeni kültürel öğe (ör. Türk kahvesi, mantı, semaver, hamam, mahalle, kahvehane, kız isteme, kısmet, hoca, kadı), 6 yeni akrabalık terimi kümesi (anneanne/babaanne, dede, görümce/baldız/elti, kayınbirader, kaynana/kayınvalide, kayınpeder), 7 Türkçe ve 4 İngilizce kalıp ifade. Kural sürümü `kural-0.4.0`.
 - Sözlük ikinci dalga adayları: 16 kültürel öğe (lahmacun, pide, tarhana, gözleme, salep, boza, şerbet, nargile, kilim, mangal, çeyiz, Hıdrellez, Nevruz, kandil, adak, sadrazam/padişah), 6 Türkçe ve 4 İngilizce kalıp ifade.
 - Sözlük üçüncü dalga adayları: 22 kültürel öğe (kebap, köfte, kaymak, pekmez, sucuk, pastırma, künefe, şalvar, fes, sedir, cumba, yalı, bedesten/Kapalıçarşı, kervansaray, cenaze namazı, asker uğurlama, lohusa, kurşun dökme, dilek ağacı, derviş, yeniçeri, molla), "torun" akrabalık terimi, 6 Türkçe ve 4 İngilizce kalıp ifade.
 - Yeni istisnalar: yara/kol sarma gibi "sarmak" fiili ve "Dede Korkut" özel adı kart açmaz.

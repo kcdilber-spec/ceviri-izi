@@ -1,5 +1,5 @@
 """Çeviri İzi: kaynak–çeviri arasındaki işlev değişimlerine dair kanıtlı aday kayıtlar."""
-VERSION = "0.3.0-rc3"
-RULE_VERSION = "kural-0.4.0-dev1"
+VERSION = "0.4.0"
+RULE_VERSION = "kural-0.4.0"
 MODEL_VERSION = "yok (istatistiksel/dil modeli kullanılmaz)"
 SCHEMA = "cevirizi.project/0.3"
