@@ -100,7 +100,9 @@ def concept_cards(project, al, sl, tl, mode):
             src = [h for h in src
                    if not re.fullmatch(lx.EXCLUDE.get(c["key"], r"(?!)"), fold(h["quote"], "tr"))
                    and not re.match(lx.PERSON_TITLE_AFTER,
-                                    project["segments"][h["segment"]]["text"][h["end"]:])]
+                                    project["segments"][h["segment"]]["text"][h["end"]:])
+                   and not re.match(lx.EXCLUDE_AFTER.get(c["key"], r"(?!)"),
+                                    fold(project["segments"][h["segment"]]["text"][h["end"]:], "tr"))]
         if not src:
             continue
         functions, support = [], []

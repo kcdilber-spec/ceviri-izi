@@ -105,6 +105,40 @@ CONCEPTS = [
             borrow=r"hodja|hoja", general=r"teachers?|imams?|preachers?|masters?"),
     concept("kadı", "kültürel_nesne_ritüel", "tarih", "kadı", r"[ckq]adis?",
             borrow=r"[ckq]adi", general=r"judges?"),
+    # 0.4 ikinci dalga adayları (uzman gözden geçirmesi bekliyor).
+    concept("lahmacun", "kültürel_nesne_ritüel", "yemek", "lahmacun", r"lahmacun",
+            borrow=r"lahmacuns?", substitute=r"pizzas?", general=r"flatbreads?|bread"),
+    concept("pide", "kültürel_nesne_ritüel", "yemek", "pide", r"pide",
+            borrow=r"pides?", substitute=r"pizzas?", general=r"flatbreads?|bread"),
+    concept("tarhana", "kültürel_nesne_ritüel", "yemek", "tarhana", r"tarhana",
+            borrow=r"tarhana", general=r"soups?"),
+    concept("gözleme", "kültürel_nesne_ritüel", "yemek", "gözleme", r"g[oö]zleme",
+            borrow=r"g[oö]zlemes?", substitute=r"cr[eê]pes?|pancakes?", general=r"flatbreads?|pastr(?:y|ies)"),
+    concept("salep", "kültürel_nesne_ritüel", "yemek", "salep", r"salep|sahlab",
+            borrow=r"salep|sahlab", general=r"hot (?:milk )?drinks?|drinks?"),
+    concept("boza", "kültürel_nesne_ritüel", "yemek", "boza", r"boza",
+            borrow=r"boza", general=r"drinks?|beverages?"),
+    concept("şerbet", "kültürel_nesne_ritüel", "yemek", "şerbet", r"sherbets?|sharbat",
+            borrow=r"sherbets?|sharbat|şerbet", general=r"syrups?|drinks?|juices?"),
+    concept("nargile", "kültürel_nesne_ritüel", "nesne", "nargile", r"nargile|hookahs?|water ?pipes?",
+            borrow=r"nargile|hookahs?|narghiles?|shishas?|water ?pipes?", general=r"pipes?"),
+    concept("kilim", "kültürel_nesne_ritüel", "nesne", "kilim", r"kilims?",
+            borrow=r"kilims?", general=r"rugs?|carpets?|mats?"),
+    concept("mangal", "kültürel_nesne_ritüel", "nesne", "mangal", r"mangal|braziers?",
+            borrow=r"mangal|braziers?", substitute=r"barbecues?|bbq|grills?", general=r"stoves?|heaters?|fires?"),
+    concept("çeyiz", "kültürel_nesne_ritüel", "kültürel_gönderge", "çeyiz", r"trousseaus?|dowr(?:y|ies)|bottom drawer|hope chest",
+            borrow=r"trousseaus?|dowr(?:y|ies)", substitute=r"bottom drawer|hope chest", general=r"belongings|things|linens?"),
+    concept("hıdrellez", "kültürel_nesne_ritüel", "ritüel", "h[ıi]d[ıi]?rellez", r"h[ıi]d[ıi]?rellez",
+            borrow=r"h[ıi]d[ıi]?rellez", substitute=r"may ?day", general=r"spring (?:festival|feast|celebration)|festival"),
+    concept("nevruz", "kültürel_nesne_ritüel", "ritüel", "nevruz|nevroz", r"nowruz|norouz|nevruz",
+            borrow=r"nowruz|norouz|nevruz|newroz", general=r"new year|spring (?:festival|celebration)|festival"),
+    concept("kandil", "kültürel_nesne_ritüel", "ritüel", "kandil gece", r"kandil",
+            borrow=r"kandil", general=r"holy night|religious (?:holiday|night)|night"),
+    concept("adak", "kültürel_nesne_ritüel", "inanç", "ada[kğ]", r"votive offerings?",
+            borrow=r"votive offerings?|adak", general=r"vows?|offerings?|promises?"),
+    concept("unvan_saray", "kültürel_nesne_ritüel", "tarih", "sadrazam|padişah", r"grand viziers?|padishahs?",
+            borrow=r"grand viziers?|sadrazam|padishahs?|padişah", substitute=r"prime ministers?|kings?|emperors?",
+            general=r"sultans?|rulers?|ministers?"),
 ]
 
 # EN→TR yönünde yalnız hedefte görülürse "ekleme/yerlileştirme adayı" sayılmak için kullanılır.
@@ -146,7 +180,13 @@ FORMULAS = {
            r"sıhhatler olsun": "iyi dilek (yıkanma/tıraş sonrası)",
            r"güle güle kullan": "iyi dilek (yeni eşya)",
            r"üzümünü ye,? bağını sorma": "atasözü",
-           r"kervan yolda düzülür": "atasözü"},
+           r"kervan yolda düzülür": "atasözü",
+           r"kusura bakma(?:yın|yınız)?": "özür kalıbı",
+           r"ağzına sağlık|ağzınıza sağlık": "takdir (söz/yemek)",
+           r"allah kavuştursun": "iyi dilek (ayrılık)",
+           r"çok yaşa": "iyi dilek (hapşırık)",
+           r"hayırlısı(?: olsun)?": "iyi dilek (belirsiz sonuç)",
+           r"iti an,? çomağı hazırla": "atasözü"},
     "en": {r"break a leg": "deyim: iyi şans dileği",
            r"piece of cake": "deyim: kolaylık",
            r"raining cats and dogs": "deyim: sağanak",
@@ -155,7 +195,11 @@ FORMULAS = {
            r"speak of the devil": "deyim: söz edilen kişinin gelişi",
            r"once in a blue moon": "deyim: çok seyrek",
            r"cost(?:s|ing)? an arm and a leg": "deyim: çok pahalı",
-           r"spill(?:ed|ing)? the beans": "deyim: sır açma"},
+           r"spill(?:ed|ing)? the beans": "deyim: sır açma",
+           r"bit(?:e|es|ing) the bullet": "deyim: katlanmak",
+           r"under the weather": "deyim: hafif hasta",
+           r"let(?:s|ting)? the cat out of the bag": "deyim: sır açma",
+           r"(?:it'?s|it is) all greek to me": "deyim: anlaşılmazlık"},
 }
 
 HOSPITALITY = {
@@ -177,6 +221,11 @@ MODALITY = {
 EXCLUDE = {
     "unvan_tarihî": r"efendim",
     "nazar": r"nazar(?:ım|ımız)?(?:da|ca)|nazarında",
+    "hoca": r"hocam(?:ız)?|hocalarım(?:ız)?",  # bugünkü öğretmen/akademisyen hitabı
+}
+# Eşleşmenin hemen ardından gelirse kavram sayılmayan sözler (küçük harfli metin üzerinde).
+EXCLUDE_AFTER = {
+    "kurban": r"\s+ol(?:ay[ıi]m|ur|sun|dugum|duğum)",  # "kurban olayım" gibi sevgi sözleri
 }
 NOT_MODAL = {"gümüş", "yemiş", "kamış", "yemişi"}
 PERSON_TITLE_AFTER = r"\s+(?:[Bb]ey|[Hh]anım)(?!\w)"

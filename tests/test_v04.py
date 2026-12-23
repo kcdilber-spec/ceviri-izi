@@ -90,6 +90,23 @@ NEW_CONCEPTS = [
     ("hacı", "Hacı amca geldi.", "The pilgrim came.", "genelleştirme"),
     ("hoca", "Hoca konuştu.", "The teacher spoke.", "genelleştirme"),
     ("kadı", "Kadı karar verdi.", "The judge decided.", "genelleştirme"),
+    # ikinci dalga
+    ("lahmacun", "Lahmacun yedik.", "We ate pizza.", "ikame"),
+    ("pide", "Pide aldı.", "He bought flatbread.", "genelleştirme"),
+    ("tarhana", "Tarhana pişti.", "The soup was ready.", "genelleştirme"),
+    ("gözleme", "Gözleme yaptı.", "She made crepes.", "ikame"),
+    ("salep", "Salep içtik.", "We drank salep.", "ödünçleme"),
+    ("boza", "Boza içtiler.", "They had a drink.", "genelleştirme"),
+    ("şerbet", "Şerbet ikram etti.", "She offered sherbet.", "ödünçleme"),
+    ("nargile", "Nargile içti.", "He smoked a hookah.", "ödünçleme"),
+    ("kilim", "Kilimi serdi.", "She laid the rug.", "genelleştirme"),
+    ("mangal", "Mangalı yaktı.", "He lit the barbecue.", "ikame"),
+    ("çeyiz", "Çeyizini hazırladı.", "She prepared her hope chest.", "ikame"),
+    ("hıdrellez", "Hıdrellez geldi.", "May Day came.", "ikame"),
+    ("nevruz", "Nevruz kutlandı.", "Nowruz was celebrated.", "ödünçleme"),
+    ("kandil", "Kandil gecesi dua etti.", "She prayed on the holy night.", "genelleştirme"),
+    ("adak", "Adağını yerine getirdi.", "She fulfilled her vow.", "genelleştirme"),
+    ("unvan_saray", "Sadrazam geldi.", "The prime minister came.", "ikame"),
 ]
 
 class Lexicon04(unittest.TestCase):
@@ -128,6 +145,22 @@ class Lexicon04(unittest.TestCase):
             with self.subTest(src):
                 self.assertTrue(cards(project([src], [tgt]), "kalıp"))
         self.assertTrue(cards(project(["Speak of the devil."], ["İti an çomağı hazırla."], sl="en", tl="tr"), "kalıp"))
+
+    def test_second_wave_formulas(self):
+        for src, tgt in (("Kusura bakmayın.", "Sorry."), ("Ağzına sağlık.", "Well said."),
+                         ("Çok yaşa!", "Bless you!"), ("Hayırlısı olsun.", "Let us hope for the best.")):
+            with self.subTest(src):
+                self.assertTrue(cards(project([src], [tgt]), "kalıp"))
+        for src in ("Let the cat out of the bag.", "It's all Greek to me.", "Bite the bullet.",
+                    "I feel under the weather."):
+            with self.subTest(src):
+                self.assertTrue(cards(project([src], ["SENTETİK"], sl="en", tl="tr"), "kalıp"))
+
+    def test_exclusions_for_everyday_uses(self):
+        self.assertEqual(cards(project(["Hocam, ödevi getirdim."], ["Professor, I brought it."]), "kavram:hoca"), [])
+        self.assertEqual(len(cards(project(["Hoca konuştu."], ["The teacher spoke."]), "kavram:hoca")), 1)
+        self.assertEqual(cards(project(["Sana kurban olayım."], ["I adore you."]), "kavram:kurban"), [])
+        self.assertEqual(len(cards(project(["Kurban kesildi."], ["The sacrifice was made."]), "kavram:kurban")), 1)
 
     def test_rule_version_marks_development(self):
         from cevirizi import RULE_VERSION
